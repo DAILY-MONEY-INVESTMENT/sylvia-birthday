@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sylvia's Little Universe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="hearts-container"></div>
+  
+  <div class="content">
+    <h1>Sylvia,</h1>
+    <h2>this little universe is just for you.</h2>
+    <p>Since I can't be there in person to wrap my arms around you today, I built you this. Every pixel, every word, every little trick is a piece of my heart.</p>
+
+    <div class="photo-row">
+      <div class="photo-frame tilt-right">
+        <img src="img/photo2.jpg" alt="Sylvia smiling">
+        <div class="photo-caption">"The smile that makes my whole world stop."</div>
+      </div>
+      <div class="photo-frame tilt-left">
+        <img src="img/photo6.jpg" alt="Sylvia looking gorgeous">
+        <div class="photo-caption">"My absolute favorite view."</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem;">
+      <p>I have a few secrets, a few jokes, and a lot of love hidden inside here. Ready?</p>
+      <!-- This is the trick button -->
+      <button id="dodge-btn" class="btn" onclick="goToLetter()">Click to see something good</button>
+    </div>
+  </div>
+
+  <script>
+    // The Dodging Button Trick
+    let dodgeCount = 0;
+    const dodgeBtn = document.getElementById('dodge-btn');
+    
+    dodgeBtn.addEventListener('mouseover', () => {
+      if (dodgeCount === 0) {
+        dodgeBtn.style.transform = `translate(${Math.random() * 100 - 50}px, ${Math.random() * 50 - 25}px)`;
+        dodgeBtn.innerText = "Catch me if you can! 😜";
+      }
+    });
+
+    function goToLetter() {
+      if (dodgeCount === 0) {
+        dodgeCount++;
+        dodgeBtn.style.transform = 'translate(0, 0)';
+        dodgeBtn.innerText = "Okay, okay, let's go! →";
+      } else {
+        window.location.href = 'letter.html';
+      }
+    }
+
+    // Floating Hearts
+    const container = document.querySelector('.hearts-container');
+    const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 300);
+  </script>
+</body>
+</html>
