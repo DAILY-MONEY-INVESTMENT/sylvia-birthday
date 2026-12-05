@@ -9,38 +9,60 @@
 <body>
   <div class="hearts-container"></div>
   
-  <div class="content">
-    <h1>Sylvia,</h1>
-    <h2>this little universe is just for you.</h2>
-    <p>Since I can't be there in person to wrap my arms around you today, I built you this. Every pixel, every word, every little trick is a piece of my heart.</p>
+  <!-- LOCK SCREEN -->
+  <div id="lock-screen" class="content">
+    <div class="lock-box">
+      <h2>This universe is locked... 🔒</h2>
+      <p>To enter, you must prove you are the birthday girl. When were you born?</p>
+      <input type="text" id="dob-input" placeholder="e.g., 08/12 or 8 December" autocomplete="off">
+      <button class="btn" onclick="checkDOB()">Unlock ✨</button>
+      <p id="error-msg" style="color: #C94C5C; display: none; margin-top: 10px;">Nice try! But you're not Sylvia 😜</p>
+    </div>
+  </div>
 
-    <div class="photo-row">
-      <div class="photo-frame tilt-right">
-        <img src="img/photo2.jpg" alt="Sylvia smiling">
-        <div class="photo-caption">"The smile that makes my whole world stop."</div>
+  <!-- MAIN CONTENT -->
+  <div id="main-content" class="content" style="display: none;">
+    <h1 class="fade-in">Sylvia,</h1>
+    <h2 class="fade-in-delay">my beautiful brown sugar.</h2>
+    <p class="fade-in-delay-2">Since I can't be there in person to wrap my arms around you today, I built you this little universe. Every pixel, every word, and every color is a piece of my heart.</p>
+
+    <div class="photo-gallery fade-in-delay-2">
+      <div class="polaroid tilt-right">
+        <img src="photo2.jpg" alt="Sylvia smiling">
+        <div class="caption">"The smile that makes my world stop."</div>
       </div>
-      <div class="photo-frame tilt-left">
-        <img src="img/photo6.jpg" alt="Sylvia looking gorgeous">
-        <div class="photo-caption">"My absolute favorite view."</div>
+      <div class="polaroid tilt-left">
+        <img src="photo6.jpg" alt="Sylvia looking gorgeous">
+        <div class="caption">"My absolute favorite view."</div>
       </div>
     </div>
 
-    <div style="margin-top: 3rem;">
-      <p>I have a few secrets, a few jokes, and a lot of love hidden inside here. Ready?</p>
-      <!-- This is the trick button -->
-      <button id="dodge-btn" class="btn" onclick="goToLetter()">Click to see something good</button>
+    <div style="margin-top: 3rem;" class="fade-in-delay-2">
+      <p>I have a few secrets, a few jokes, and a lot of love hidden inside here. But first, you have to catch the button...</p>
+      <button id="dodge-btn" class="btn" onclick="goToLetter()">Catch me! 😜</button>
     </div>
   </div>
 
   <script>
-    // The Dodging Button Trick
+    // Lock Screen Logic
+    function checkDOB() {
+      const input = document.getElementById('dob-input').value.toLowerCase().replace(/\s/g, '');
+      // Accepts 08/12, 8/12, 8december, 08december, 2026, etc.
+      if (input.includes('08/12') || input.includes('8/12') || input.includes('8december') || input.includes('08december') || input.includes('8dec') || input.includes('2026')) {
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }
+
+    // Dodging Button Trick
     let dodgeCount = 0;
     const dodgeBtn = document.getElementById('dodge-btn');
-    
     dodgeBtn.addEventListener('mouseover', () => {
       if (dodgeCount === 0) {
-        dodgeBtn.style.transform = `translate(${Math.random() * 100 - 50}px, ${Math.random() * 50 - 25}px)`;
-        dodgeBtn.innerText = "Catch me if you can! 😜";
+        dodgeBtn.style.transform = `translate(${Math.random() * 80 - 40}px, ${Math.random() * 40 - 20}px)`;
+        dodgeBtn.innerText = "Too slow! 😂";
       }
     });
 
@@ -56,7 +78,7 @@
 
     // Floating Hearts
     const container = document.querySelector('.hearts-container');
-    const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨'];
+    const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨', '💝'];
     setInterval(() => {
       const heart = document.createElement('div');
       heart.classList.add('heart');
