@@ -6,17 +6,28 @@
   <title>Sylvia's Little Universe</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-rose">
   <div class="hearts-container"></div>
   
   <!-- LOCK SCREEN -->
   <div id="lock-screen" class="content">
     <div class="lock-box">
-      <h2>This universe is locked... 🔒</h2>
-      <p>To enter, you must prove you are the birthday girl. When were you born?</p>
-      <input type="text" id="dob-input" placeholder="e.g., 08/12 or 8 December" autocomplete="off">
-      <button class="btn" onclick="checkDOB()">Unlock ✨</button>
-      <p id="error-msg" style="color: #C94C5C; display: none; margin-top: 10px;">Nice try! But you're not Sylvia 😜</p>
+      <h2 class="fade-in">Hold up... 🖐️</h2>
+      <p class="fade-in-delay">I can't let just anyone in here. Prove you are my Cash Queen1.</p>
+      <p class="fade-in-delay"><strong>What is the nickname I call you?</strong></p>
+      <input type="text" id="secret-answer" placeholder="Type the answer..." autocomplete="off">
+      <button class="btn" onclick="checkSecret()">Verify 🔍</button>
+      <p id="error-msg" style="color: #C94C5C; display: none; margin-top: 10px;">Wrong! You're definitely not Sylvia 😜</p>
+    </div>
+  </div>
+
+  <!-- CAKE REVEAL SCREEN -->
+  <div id="cake-screen" class="content" style="display: none;">
+    <h2 class="fade-in">Identity Confirmed.</h2>
+    <p class="fade-in-delay">Now, tap the cake to blow out the candle and unlock your universe.</p>
+    <div class="cake-container fade-in-delay" onclick="blowCandle()">
+      <div class="cake" id="cake-visual">🎂</div>
+      <div class="flame" id="flame">🔥</div>
     </div>
   </div>
 
@@ -24,36 +35,52 @@
   <div id="main-content" class="content" style="display: none;">
     <h1 class="fade-in">Sylvia,</h1>
     <h2 class="fade-in-delay">my beautiful brown sugar.</h2>
-    <p class="fade-in-delay-2">Since I can't be there in person to wrap my arms around you today, I built you this little universe. Every pixel, every word, and every color is a piece of my heart.</p>
+    <p class="fade-in-delay-2">I built you this little universe. Every pixel, every word, and every color is a piece of my heart.</p>
 
-    <div class="photo-gallery fade-in-delay-2">
-      <div class="polaroid tilt-right">
-        <img src="photo2.jpg" alt="Sylvia smiling">
-        <div class="caption">"The smile that makes my world stop."</div>
-      </div>
-      <div class="polaroid tilt-left">
-        <img src="photo6.jpg" alt="Sylvia looking gorgeous">
-        <div class="caption">"My absolute favorite view."</div>
+    <!-- Scrolling Photo Reel -->
+    <div class="photo-reel fade-in-delay-2">
+      <div class="reel-track">
+        <img src="photo1.jpg" alt="Memory 1">
+        <img src="photo2.jpg" alt="Memory 2">
+        <img src="photo3.jpg" alt="Memory 3">
+        <img src="photo4.jpg" alt="Memory 4">
+        <img src="photo5.jpg" alt="Memory 5">
+        <img src="photo6.jpg" alt="Memory 6">
+        <img src="photo7.jpg" alt="Memory 7">
+        <img src="photo8.jpg" alt="Memory 8">
+        <!-- Duplicated for seamless scrolling -->
+        <img src="photo1.jpg" alt="Memory 1">
+        <img src="photo2.jpg" alt="Memory 2">
       </div>
     </div>
 
     <div style="margin-top: 3rem;" class="fade-in-delay-2">
-      <p>I have a few secrets, a few jokes, and a lot of love hidden inside here. But first, you have to catch the button...</p>
+      <p>I have secrets, jokes, and a lot of love hidden inside. Ready for your first task?</p>
       <button id="dodge-btn" class="btn" onclick="goToLetter()">Catch me! 😜</button>
     </div>
   </div>
 
   <script>
-    // Lock Screen Logic
-    function checkDOB() {
-      const input = document.getElementById('dob-input').value.toLowerCase().replace(/\s/g, '');
-      // Accepts 08/12, 8/12, 8december, 08december, 2026, etc.
-      if (input.includes('08/12') || input.includes('8/12') || input.includes('8december') || input.includes('08december') || input.includes('8dec') || input.includes('2026')) {
+    // Secret Question Logic (Answer: cash queen, cashqueen, queen1)
+    function checkSecret() {
+      const input = document.getElementById('secret-answer').value.toLowerCase().replace(/\s/g, '');
+      if (input.includes('cashqueen') || input.includes('queen1') || input.includes('queen')) {
         document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('cake-screen').style.display = 'block';
       } else {
         document.getElementById('error-msg').style.display = 'block';
       }
+    }
+
+    // Cake Blow Logic
+    function blowCandle() {
+      document.getElementById('flame').style.display = 'none';
+      document.getElementById('cake-visual').innerText = '🎂✨';
+      fireConfetti(); // Boom!
+      setTimeout(() => {
+        document.getElementById('cake-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+      }, 1500);
     }
 
     // Dodging Button Trick
@@ -70,25 +97,15 @@
       if (dodgeCount === 0) {
         dodgeCount++;
         dodgeBtn.style.transform = 'translate(0, 0)';
-        dodgeBtn.innerText = "Okay, okay, let's go! →";
+        dodgeBtn.innerText = "Okay, okay! Next →";
       } else {
         window.location.href = 'letter.html';
       }
     }
-
-    // Floating Hearts
-    const container = document.querySelector('.hearts-container');
-    const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨', '💝'];
-    setInterval(() => {
-      const heart = document.createElement('div');
-      heart.classList.add('heart');
-      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-      heart.style.left = Math.random() * 100 + 'vw';
-      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
-      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
-      container.appendChild(heart);
-      setTimeout(() => heart.remove(), 8000);
-    }, 300);
+    
+    // (Floating hearts script stays the same, included below in the global script block)
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
