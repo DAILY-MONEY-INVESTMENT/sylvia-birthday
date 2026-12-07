@@ -5,66 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A little birthday magic</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
-<body>
+<body class="theme-midnight">
   <div class="hearts-container"></div>
   <div class="content">
-    <h2 class="fade-in">A little birthday magic, just for my love.</h2>
+    <h2 class="fade-in">A little birthday magic.</h2>
     <p class="fade-in-delay">Tap the button below. Make a wish. I'll wait.</p>
 
-    <button class="btn fade-in-delay" onclick="fireConfetti(); this.innerText='Happy Birthday, Sylvia! 🎉'; this.style.background='#E8B86D'; this.style.color='#2D1B22';">Make a Wish 🎂✨</button>
-
-    <div class="polaroid fade-in-delay-2" style="margin-top: 3rem;">
-      <img src="photo4.jpg" alt="Us together">
-      <div class="caption">"The best view isn't the stadium, it's you next to me."</div>
-    </div>
+    <button class="btn btn-pink fade-in-delay" onclick="fireConfetti(); this.innerText='Happy Birthday, Sylvia! 🎉'; this.style.background='#E8B86D'; this.style.color='#2D1B22';">Make a Wish 🎂✨</button>
 
     <div class="coupon-box fade-in-delay-2">
       <h3>Your Official Birthday Coupon</h3>
       <p><strong>One (1) Virtual Date with A.A.M Cash King1.</strong></p>
       <p>Since I can't be at the party, I owe you a date. You pick the place (or the video call time), I'll bring the love. No expiry date. Non-refundable.</p>
-      <button class="btn" onclick="showCustomAlert()">Accept Coupon</button>
+      <button class="btn btn-gold" onclick="showCustomAlert()">Accept Coupon</button>
     </div>
 
     <div style="margin-top: 3rem;" class="fade-in-delay-2">
-      <a href="promise.html" class="btn">One last thing →</a>
+      <a href="promise.html" class="btn btn-pink">One last thing →</a>
     </div>
   </div>
 
   <!-- Custom Pop-up -->
   <div id="custom-alert" class="modal">
     <div class="modal-content">
+      <div class="notification-header">
+        <span class="app-icon">👑</span>
+        <span class="app-name">A.A.M Cash King1</span>
+        <span class="time">now</span>
+      </div>
       <h3>Coupon Accepted! ♾️</h3>
       <p>Lifetime validity activated. You are so loved, my Cash Queen1. ❤️</p>
-      <button class="btn" onclick="document.getElementById('custom-alert').style.display='none'">Yay! 🥰</button>
+      <button class="btn btn-pink" onclick="document.getElementById('custom-alert').style.display='none'">Yay! 🥰</button>
     </div>
   </div>
-
-  <script>
-    // Cake & Fireworks Confetti
-    function fireConfetti() {
-      var duration = 4 * 1000;
-      var end = Date.now() + duration;
-      (function frame() {
-        confetti({ particleCount: 7, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#F8C8DC', '#C94C5C', '#E8B86D', '#FFF9F5', '#FFD700'] });
-        confetti({ particleCount: 7, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#F8C8DC', '#C94C5C', '#E8B86D', '#FFF9F5', '#FFD700'] });
-        if (Date.now() < end) { requestAnimationFrame(frame); }
-      }());
-    }
-
-    function showCustomAlert() {
-      document.getElementById('custom-alert').style.display = 'flex';
-      fireConfetti();
-    }
-
-    // Floating Hearts
-    const container = document.querySelector('.hearts-container');
-    setInterval(() => {
-      const heart = document.createElement('div'); heart.classList.add('heart'); heart.innerText = '❤️';
-      heart.style.left = Math.random() * 100 + 'vw'; heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
-      container.appendChild(heart); setTimeout(() => heart.remove(), 8000);
-    }, 300);
-  </script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
