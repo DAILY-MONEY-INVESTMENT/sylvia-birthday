@@ -6,7 +6,7 @@
   <title>My Promise to Us</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="theme-ocean">
   <div class="hearts-container"></div>
   <div class="content">
     <h2 class="fade-in">My wish for you, my promise to us.</h2>
@@ -22,8 +22,12 @@
       <p>You are my peace, my joy, and the best thing that ever happened to me. Happy Birthday, my beautiful brown sugar.</p>
       <p>With all my love,<br><strong>A.A.M Cash King1</strong></p>
 
-      <button class="btn" onclick="alert('You are so loved. Always. ❤️'); window.location.href='index.html';">Back to the start 🔄</button>
+      <div style="display: flex; gap: 20px; justify-content: center; margin-top: 2rem;">
+        <button class="btn btn-ocean" id="no-btn" onmouseover="runAway()" onclick="runAway()">No, I don't accept 😢</button>
+        <button class="btn btn-gold" onclick="alert('You are so loved. Always. ❤️'); window.location.href='index.html';">Yes, I accept 🥰</button>
+      </div>
     </div>
   </div>
+  <script src="main.js"></script>
 </body>
 </html>
