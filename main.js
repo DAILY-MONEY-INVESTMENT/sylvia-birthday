@@ -9,30 +9,46 @@ function fireConfetti() {
   }());
 }
 
-// Custom Pop-up
+// Custom iOS Notification
 function showCustomAlert() {
   document.getElementById('custom-alert').style.display = 'flex';
   fireConfetti();
 }
 
-// Runaway Button Trick
-let noBtnClickCount = 0;
+// Magnetic "No" Button
 function runAway() {
   const btn = document.getElementById('no-btn');
-  if (noBtnClickCount > 3) {
-    btn.innerText = "Okay fine, you caught me! 😂";
-    btn.style.transform = 'scale(1)';
-    return;
-  }
-  noBtnClickCount++;
-  const x = Math.random() * 200 - 100;
-  const y = Math.random() * 200 - 100;
+  if (!btn) return;
+  const x = Math.random() * 150 - 75;
+  const y = Math.random() * 150 - 75;
   btn.style.transform = `translate(${x}px, ${y}px)`;
   btn.innerText = "Are you sure? 🏃‍♂️💨";
 }
 
-// Floating Hearts (Runs on every page)
+// Staggered Word Reveal (Runs on promise.html)
 document.addEventListener("DOMContentLoaded", function() {
+  const textContainer = document.getElementById('letter-text');
+  if(textContainer) {
+    const paragraphs = textContainer.querySelectorAll('p');
+    paragraphs.forEach(p => {
+      const text = p.innerHTML;
+      const words = text.split(/(\s+)/);
+      p.innerHTML = '';
+      words.forEach((word, index) => {
+        if(word.trim() === '') {
+          p.appendChild(document.createTextNode(' '));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'word';
+          span.innerText = word;
+          span.style.animationDelay = `${index * 0.07}s`;
+          p.appendChild(span);
+        }
+      });
+    });
+  }
+
+  // Floating Hearts
   const container = document.querySelector('.hearts-container');
   if(container) {
     const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨', '💝'];
