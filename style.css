@@ -1,101 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap');
+/* ... (Keep all your previous CSS here, just add these new rules) ... */
 
-/* BASE VARIABLES */
-:root {
-  --primary: #C94C5C; 
-  --secondary: #E8B86D;
-  --text-light: #FFF9F5;
+/* --- iOS Notification Styles --- */
+.modal { 
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: flex-start; /* Changed to flex-start for top drop */
+  padding-top: 20px;
+  backdrop-filter: blur(8px);
+}
+.modal-content { 
+  background: rgba(255, 255, 255, 0.95); 
+  border-radius: 20px; 
+  max-width: 90%; width: 380px; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
+  animation: dropDown 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+.notification-header { 
+  background: rgba(240, 240, 240, 0.8); padding: 12px 15px; 
+  display: flex; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.app-icon { 
+  background: #E8B86D; width: 30px; height: 30px; border-radius: 50%; 
+  display: flex; justify-content: center; align-items: center; font-size: 1rem; margin-right: 10px;
+}
+.app-name { font-weight: 600; font-size: 0.9rem; color: #333; flex-grow: 1; }
+.time { font-size: 0.75rem; color: #888; }
+.notification-body { padding: 15px; text-align: left; }
+.notification-body h3 { color: #C94C5C; margin-top: 0; }
+.notification-body p { color: #333; margin-bottom: 15px; font-size: 0.95rem; }
+.notification-body .btn { width: 100%; margin-top: 5px; }
+
+@keyframes dropDown { 
+  0% { transform: translateY(-100px); opacity: 0; } 
+  100% { transform: translateY(0); opacity: 1; } 
 }
 
-/* PAGE THEMES */
-.theme-rose { background: linear-gradient(135deg, #FFF9F5 0%, #F8C8DC 100%); color: #3A1C1D; }
-.theme-chocolate { background: linear-gradient(135deg, #3A1C1D 0%, #6A3B3E 100%); color: #FFF9F5; }
-.theme-chocolate h2, .theme-chocolate h3, .theme-chocolate p { color: #FFF9F5; }
-.theme-chocolate .flip-card-front { background: #4A2628; }
-.theme-midnight { background: linear-gradient(135deg, #1A0B2E 0%, #3D1C5C 100%); color: #F8C8DC; }
-.theme-midnight h2, .theme-midnight h3, .theme-midnight p, .theme-midnight strong { color: #F8C8DC; }
-.theme-ocean { background: linear-gradient(135deg, #E0F7FA 0%, #80DEEA 100%); color: #004D40; }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Poppins', sans-serif; 
-  min-height: 100vh; overflow-x: hidden; 
-  display: flex; justify-content: center;
-  transition: background 1s ease;
+/* --- Staggered Word Reveal --- */
+.word-reveal .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInWord 0.6s ease forwards;
 }
-
-.content { width: 100%; max-width: 800px; padding: 2rem; text-align: center; z-index: 10; margin-top: 2rem;}
-
-h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--primary); margin-bottom: 0.5rem; }
-.theme-midnight h1 { color: var(--secondary); }
-h2, h3 { font-family: 'Playfair Display', serif; margin-bottom: 1rem; color: var(--primary);}
-p { line-height: 1.6; margin-bottom: 1.5rem; font-size: 1.05rem; }
-
-/* Lock Screen & Cake */
-.lock-box { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 3px dashed var(--secondary); margin-top: 15vh;}
-input { padding: 12px; width: 80%; border: 2px solid #F8C8DC; border-radius: 10px; margin-bottom: 15px; font-size: 1rem; text-align: center; outline: none;}
-.cake-container { font-size: 5rem; cursor: pointer; margin-top: 3rem; position: relative; display: inline-block; transition: transform 0.3s; }
-.cake-container:hover { transform: scale(1.1); }
-.flame { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 2rem; animation: flicker 0.5s infinite alternate; }
-@keyframes flicker { from { opacity: 1; transform: translateX(-50%) scale(1); } to { opacity: 0.8; transform: translateX(-50%) scale(1.1); } }
-
-/* Photo Reel */
-.photo-reel { width: 100%; overflow: hidden; white-space: nowrap; margin: 2rem 0; padding: 10px 0; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); }
-.reel-track { display: inline-block; animation: scrollReel 20s linear infinite; }
-.reel-track img { height: 150px; border-radius: 10px; margin: 0 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); object-fit: cover; }
-@keyframes scrollReel { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-/* Polaroids */
-.polaroid { background: white; padding: 12px 12px 40px 12px; box-shadow: 0 15px 25px rgba(0,0,0,0.15); max-width: 85vw; width: 300px; margin: 0 auto; transition: transform 0.3s ease; }
-.polaroid img { width: 100%; height: 300px; object-fit: cover; border-radius: 5px; }
-.tilt-right { transform: rotate(3deg); }
-.tilt-left { transform: rotate(-3deg); }
-.caption { font-family: 'Playfair Display', serif; font-style: italic; margin-top: 15px; font-size: 1rem; color: #3A1C1D; }
-
-/* Buttons */
-.btn {
-  display: inline-block; padding: 15px 30px; border-radius: 30px;
-  text-decoration: none; font-weight: 600; border: none; cursor: pointer; font-size: 1rem;
-  transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin-top: 1rem;
+@keyframes fadeInWord {
+  to { opacity: 1; transform: translateY(0); }
 }
-.btn-pink { background: #C94C5C; color: white; }
-.btn-gold { background: #E8B86D; color: #3A1C1D; }
-.btn-ocean { background: #00897B; color: white; }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
-
-/* Flip Cards */
-.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 2rem; }
-.flip-card { background-color: transparent; perspective: 1000px; height: 180px; cursor: pointer; }
-.flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
-.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
-.flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; padding: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.gold-border { border: 2px solid #E8B86D; padding: 15px; border-radius: 10px; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center;}
-.flip-card-front { background: white; color: #C94C5C; box-shadow: 0 5px 15px rgba(0,0,0,0.1);}
-.flip-card-front .initials { font-family: 'Dancing Script', cursive; font-size: 2rem; font-weight: bold; color: #E8B86D;}
-.flip-card-front .hint { font-size: 0.7rem; color: #3A1C1D; text-transform: uppercase; margin-top: 10px; letter-spacing: 1px;}
-.flip-card-back { background: #E8B86D; color: #3A1C1D; transform: rotateY(180deg); font-size: 0.9rem; font-family: 'Playfair Display', serif; font-weight: 600;}
-
-/* Coupon Box */
-.coupon-box { background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; border: 2px dashed #E8B86D; margin-top: 3rem; backdrop-filter: blur(10px);}
-
-/* Custom Modal (iOS Style Notification) */
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(8px);}
-.modal-content { background: #FFF9F5; padding: 0; border-radius: 20px; max-width: 85%; width: 350px; text-align: center; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);}
-.notification-header { background: #E8E8E8; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: #555; }
-.app-icon { font-size: 1.2rem; }
-.app-name { font-weight: bold; flex-grow: 1; text-align: left; margin-left: 10px; }
-.modal-content h3 { margin: 15px 15px 5px 15px; color: #C94C5C; }
-.modal-content p { margin: 0 15px 20px 15px; color: #3A1C1D; font-size: 0.95rem;}
-.modal-content .btn { margin-bottom: 20px; }
-
-@keyframes popIn { 0% { transform: scale(0.8) translateY(20px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
-
-/* Floating Hearts & Animations */
-.hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-.heart { position: absolute; bottom: -50px; opacity: 0.6; animation: floatUp 8s linear infinite; }
-@keyframes floatUp { to { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
-
-.fade-in { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
-.fade-in-delay { animation: fadeIn 1.2s ease-out 0.4s forwards; opacity: 0; }
-.fade-in-delay-2 { animation: fadeIn 1.2s ease-out 0.8s forwards; opacity: 0; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
