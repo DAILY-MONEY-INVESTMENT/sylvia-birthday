@@ -4,7 +4,6 @@
 :root {
   --primary: #C94C5C; 
   --secondary: #E8B86D;
-  --text-light: #FFF9F5;
 }
 
 /* PAGE THEMES */
@@ -39,10 +38,24 @@ input { padding: 12px; width: 80%; border: 2px solid #F8C8DC; border-radius: 10p
 .flame { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 2rem; animation: flicker 0.5s infinite alternate; }
 @keyframes flicker { from { opacity: 1; transform: translateX(-50%) scale(1); } to { opacity: 0.8; transform: translateX(-50%) scale(1.1); } }
 
-/* Photo Reel */
-.photo-reel { width: 100%; overflow: hidden; white-space: nowrap; margin: 2rem 0; padding: 10px 0; mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);}
-.reel-track { display: inline-block; animation: scrollReel 25s linear infinite; }
-.reel-track img { height: 150px; border-radius: 10px; margin: 0 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); object-fit: cover; }
+/* Photo Reel - Fixed Speed and Size */
+.photo-reel { 
+  width: 100%; overflow: hidden; white-space: nowrap; margin: 2rem 0; padding: 10px 0; 
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent); 
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.reel-track { 
+  display: inline-block; 
+  animation: scrollReel 40s linear infinite; /* SLOWED DOWN to 40s so she can see them */
+}
+.reel-track img { 
+  height: 200px; /* Made them BIGGER */
+  width: auto;
+  border-radius: 10px; 
+  margin: 0 10px; 
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+  object-fit: cover; 
+}
 @keyframes scrollReel { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Polaroids */
@@ -52,15 +65,15 @@ input { padding: 12px; width: 80%; border: 2px solid #F8C8DC; border-radius: 10p
 .tilt-left { transform: rotate(-3deg); }
 .caption { font-family: 'Playfair Display', serif; font-style: italic; margin-top: 15px; font-size: 1rem; color: #3A1C1D; }
 
-/* Buttons */
+/* BUTTON FIX - Adding correct colors and styles */
 .btn {
   display: inline-block; padding: 15px 30px; border-radius: 30px;
   text-decoration: none; font-weight: 600; border: none; cursor: pointer; font-size: 1rem;
   transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2); margin-top: 1rem;
 }
-.btn-pink { background: #C94C5C; color: white; }
-.btn-gold { background: #E8B86D; color: #3A1C1D; }
-.btn-ocean { background: #00897B; color: white; }
+.btn-pink { background: #C94C5C !important; color: white !important; }
+.btn-gold { background: #E8B86D !important; color: #3A1C1D !important; }
+.btn-ocean { background: #00897B !important; color: white !important; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
 
 /* Flip Cards */
