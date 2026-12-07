@@ -17,20 +17,113 @@
     </div>
 
     <div class="fade-in-delay-2">
-      <!-- This div triggers the word reveal -->
+      <!-- Letter text with fixed formatting -->
       <div id="letter-text" class="word-reveal">
         <p>My dearest Sylvia,</p>
         <p>I can't promise that every day will be perfect. But I can promise that you will never face them alone. Even if I'm not standing next to you at your party, my heart is permanently parked right beside yours.</p>
         <p>You are my peace, my joy, and the best thing that ever happened to me. Happy Birthday, my beautiful Jelly.</p>
-        <p>With all my love,<br><strong>A.A.M Cash King1</strong></p>
       </div>
+      <!-- Static text below the animation so tags don't break -->
+      <p style="margin-top: 1rem;">With all my love,<br><strong>A.A.M Cash King1</strong></p>
 
-      <div style="display: flex; gap: 20px; justify-content: center; margin-top: 2rem;">
-        <button class="btn btn-ocean" id="no-btn" onmouseover="runAway()" onclick="runAway()">No, I don't accept 😢</button>
-        <button class="btn btn-gold" onclick="alert('You are so loved. Always. ❤️'); window.location.href='index.html';">Yes, I accept 🥰</button>
+      <!-- The Buttons -->
+      <div style="display: flex; gap: 20px; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+        <button class="btn btn-ocean" id="no-btn" onclick="rejectNo()">No, I don't accept 😢</button>
+        <button class="btn btn-gold" id="yes-btn" onclick="showFinalNotification()">Yes, I accept 🥰</button>
+      </div>
+      <p id="joke-text" style="display: none; color: #C94C5C; font-weight: bold; margin-top: 15px; font-family: 'Playfair Display', serif;"></p>
+    </div>
+  </div>
+
+  <!-- Custom Final Notification -->
+  <div id="final-alert" class="modal">
+    <div class="modal-content">
+      <div class="notification-header">
+        <div class="app-icon">👑</div>
+        <div class="app-name">A.A.M Cash King1</div>
+        <div class="time">now</div>
+      </div>
+      <div class="notification-body">
+        <h3>She said YES! ♾️</h3>
+        <p>You are officially stuck with me forever, Jelly. I love you so much. ❤️</p>
+        <button class="btn btn-pink" onclick="document.getElementById('final-alert').style.display='none'; window.location.href='index.html';">Back to the start 🔄</button>
       </div>
     </div>
   </div>
-  <script src="main.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // The new "No" button trick
+    function rejectNo() {
+      const noBtn = document.getElementById('no-btn');
+      const yesBtn = document.getElementById('yes-btn');
+      const jokeText = document.getElementById('joke-text');
+      
+      // 1. Make the No button disappear
+      noBtn.style.display = 'none';
+      
+      // 2. Show a funny joke
+      jokeText.innerText = "Too late! You clicked No, so now you're stuck with me. 😂 The 'Yes' button is your only option now!";
+      jokeText.style.display = 'block';
+      
+      // 3. Make the Yes button massive and pulse
+      yesBtn.style.transform = 'scale(1.3)';
+      yesBtn.style.boxShadow = '0 0 30px #E8B86D';
+      yesBtn.classList.add('pulse-anim');
+    }
+
+    // Show the final notification and fireworks
+    function showFinalNotification() {
+      document.getElementById('final-alert').style.display = 'flex';
+      // Fireworks
+      var duration = 3 * 1000;
+      var end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 10, angle: 60, spread: 70, origin: { x: 0 }, colors: ['#F8C8DC', '#C94C5C', '#E8B86D'] });
+        confetti({ particleCount: 10, angle: 120, spread: 70, origin: { x: 1 }, colors: ['#F8C8DC', '#C94C5C', '#E8B86D'] });
+        if (Date.now() < end) { requestAnimationFrame(frame); }
+      }());
+    }
+
+    // Word reveal animation
+    document.addEventListener("DOMContentLoaded", function() {
+      const textContainer = document.getElementById('letter-text');
+      if(textContainer) {
+        const paragraphs = textContainer.querySelectorAll('p');
+        paragraphs.forEach(p => {
+          const text = p.innerHTML;
+          const words = text.split(/(\s+)/);
+          p.innerHTML = '';
+          words.forEach((word, index) => {
+            if(word.trim() === '') {
+              p.appendChild(document.createTextNode(' '));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'word';
+              span.innerText = word;
+              span.style.animationDelay = `${index * 0.05}s`;
+              p.appendChild(span);
+            }
+          });
+        });
+      }
+
+      // Floating Hearts
+      const container = document.querySelector('.hearts-container');
+      if(container) {
+        const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨', '💝'];
+        setInterval(() => {
+          const heart = document.createElement('div');
+          heart.classList.add('heart');
+          heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+          heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+          container.appendChild(heart);
+          setTimeout(() => heart.remove(), 8000);
+        }, 300);
+      }
+    });
+  </script>
 </body>
 </html>
