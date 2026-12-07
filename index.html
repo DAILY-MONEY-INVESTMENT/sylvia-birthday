@@ -13,11 +13,11 @@
   <div id="lock-screen" class="content">
     <div class="lock-box">
       <h2 class="fade-in">Hold up... 🖐️</h2>
-      <p class="fade-in-delay">I can't let just anyone in here. Prove you are my Cash Queen1.</p>
+      <p class="fade-in-delay">Prove you are my Cash Queen1.</p>
       <p class="fade-in-delay"><strong>What is the nickname I call you?</strong></p>
       <input type="text" id="secret-answer" placeholder="Type the answer..." autocomplete="off">
       <button class="btn" onclick="checkSecret()">Verify 🔍</button>
-      <p id="error-msg" style="color: #C94C5C; display: none; margin-top: 10px;">Wrong! You're definitely not Sylvia 😜</p>
+      <p id="error-msg" style="color: #C94C5C; display: none; margin-top: 10px;">Wrong! You're definitely not Jelly 😜</p>
     </div>
   </div>
 
@@ -37,7 +37,7 @@
     <h2 class="fade-in-delay">my beautiful brown sugar.</h2>
     <p class="fade-in-delay-2">I built you this little universe. Every pixel, every word, and every color is a piece of my heart.</p>
 
-    <!-- Scrolling Photo Reel -->
+    <!-- Scrolling Photo Reel (Now includes 9, 10, 11) -->
     <div class="photo-reel fade-in-delay-2">
       <div class="reel-track">
         <img src="photo1.jpg" alt="Memory 1">
@@ -48,6 +48,9 @@
         <img src="photo6.jpg" alt="Memory 6">
         <img src="photo7.jpg" alt="Memory 7">
         <img src="photo8.jpg" alt="Memory 8">
+        <img src="photo9.jpg" alt="Memory 9">
+        <img src="photo10.jpg" alt="Memory 10">
+        <img src="photo11.jpg" alt="Memory 11">
         <!-- Duplicated for seamless scrolling -->
         <img src="photo1.jpg" alt="Memory 1">
         <img src="photo2.jpg" alt="Memory 2">
@@ -60,11 +63,13 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="main.js"></script>
   <script>
-    // Secret Question Logic (Answer: cash queen, cashqueen, queen1)
+    // Secret Question Logic (Answer: jelly)
     function checkSecret() {
       const input = document.getElementById('secret-answer').value.toLowerCase().replace(/\s/g, '');
-      if (input.includes('cashqueen') || input.includes('queen1') || input.includes('queen')) {
+      if (input.includes('jelly')) {
         document.getElementById('lock-screen').style.display = 'none';
         document.getElementById('cake-screen').style.display = 'block';
       } else {
@@ -76,36 +81,12 @@
     function blowCandle() {
       document.getElementById('flame').style.display = 'none';
       document.getElementById('cake-visual').innerText = '🎂✨';
-      fireConfetti(); // Boom!
+      fireConfetti(); 
       setTimeout(() => {
         document.getElementById('cake-screen').style.display = 'none';
         document.getElementById('main-content').style.display = 'block';
       }, 1500);
     }
-
-    // Dodging Button Trick
-    let dodgeCount = 0;
-    const dodgeBtn = document.getElementById('dodge-btn');
-    dodgeBtn.addEventListener('mouseover', () => {
-      if (dodgeCount === 0) {
-        dodgeBtn.style.transform = `translate(${Math.random() * 80 - 40}px, ${Math.random() * 40 - 20}px)`;
-        dodgeBtn.innerText = "Too slow! 😂";
-      }
-    });
-
-    function goToLetter() {
-      if (dodgeCount === 0) {
-        dodgeCount++;
-        dodgeBtn.style.transform = 'translate(0, 0)';
-        dodgeBtn.innerText = "Okay, okay! Next →";
-      } else {
-        window.location.href = 'letter.html';
-      }
-    }
-    
-    // (Floating hearts script stays the same, included below in the global script block)
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <script src="main.js"></script>
 </body>
 </html>
