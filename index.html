@@ -16,7 +16,7 @@
       <p class="fade-in-delay">Prove you are my Cash Queen1.</p>
       <p class="fade-in-delay"><strong>What is the nickname I call you?</strong></p>
       <input type="text" id="secret-answer" placeholder="Type the answer..." autocomplete="off">
-      <button class="btn" onclick="checkSecret()">Verify 🔍</button>
+      <button class="btn btn-pink" onclick="checkSecret()">Verify 🔍</button>
       <p id="error-msg" style="color: #C94C5C; display: none; margin-top: 10px;">Wrong! You're definitely not Jelly 😜</p>
     </div>
   </div>
@@ -37,7 +37,7 @@
     <h2 class="fade-in-delay">my beautiful brown sugar.</h2>
     <p class="fade-in-delay-2">I built you this little universe. Every pixel, every word, and every color is a piece of my heart.</p>
 
-    <!-- Scrolling Photo Reel (Now includes 9, 10, 11) -->
+    <!-- Slow Scrolling Photo Reel (All 11 photos) -->
     <div class="photo-reel fade-in-delay-2">
       <div class="reel-track">
         <img src="photo1.jpg" alt="Memory 1">
@@ -54,19 +54,19 @@
         <!-- Duplicated for seamless scrolling -->
         <img src="photo1.jpg" alt="Memory 1">
         <img src="photo2.jpg" alt="Memory 2">
+        <img src="photo3.jpg" alt="Memory 3">
       </div>
     </div>
 
     <div style="margin-top: 3rem;" class="fade-in-delay-2">
       <p>I have secrets, jokes, and a lot of love hidden inside. Ready for your first task?</p>
-      <button id="dodge-btn" class="btn" onclick="goToLetter()">Catch me! 😜</button>
+      <button id="dodge-btn" class="btn btn-pink" onclick="goToLetter(event)">Catch me! 😜</button>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <script src="main.js"></script>
   <script>
-    // Secret Question Logic (Answer: jelly)
+    // Secret Question Logic
     function checkSecret() {
       const input = document.getElementById('secret-answer').value.toLowerCase().replace(/\s/g, '');
       if (input.includes('jelly')) {
@@ -81,12 +81,51 @@
     function blowCandle() {
       document.getElementById('flame').style.display = 'none';
       document.getElementById('cake-visual').innerText = '🎂✨';
-      fireConfetti(); 
+      
+      // Confetti Boom
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#F8C8DC', '#C94C5C', '#E8B86D'] });
+
       setTimeout(() => {
         document.getElementById('cake-screen').style.display = 'none';
         document.getElementById('main-content').style.display = 'block';
       }, 1500);
     }
+
+    // Dodging Button Trick
+    let dodgeCount = 0;
+    const dodgeBtn = document.getElementById('dodge-btn');
+    
+    dodgeBtn.addEventListener('mouseover', () => {
+      if (dodgeCount === 0) {
+        dodgeBtn.style.transform = `translate(${Math.random() * 80 - 40}px, ${Math.random() * 40 - 20}px)`;
+        dodgeBtn.innerText = "Too slow! 😂";
+      }
+    });
+
+    function goToLetter(event) {
+      if (dodgeCount === 0) {
+        event.preventDefault(); // Stops the link from working the first time
+        dodgeCount++;
+        dodgeBtn.style.transform = 'translate(0, 0)';
+        dodgeBtn.innerText = "Okay, okay! Next →";
+      } else {
+        window.location.href = 'letter.html';
+      }
+    }
+
+    // Floating Hearts
+    const container = document.querySelector('.hearts-container');
+    const heartSymbols = ['❤️', '💖', '💘', '🥰', '✨', '💝'];
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 300);
   </script>
 </body>
 </html>
