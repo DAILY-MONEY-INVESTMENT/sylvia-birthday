@@ -12,7 +12,7 @@
     <h2 class="fade-in">A little birthday magic.</h2>
     <p class="fade-in-delay">Tap the button below. Make a wish. I'll wait.</p>
 
-    <button class="btn btn-pink fade-in-delay" onclick="fireConfetti(); this.innerText='Happy Birthday, Sylvia! 🎉'; this.style.background='#E8B86D'; this.style.color='#2D1B22';">Make a Wish 🎂✨</button>
+    <button class="btn btn-pink fade-in-delay" onclick="fireConfetti(); this.innerText='Happy Birthday, Jelly! 🎉'; this.style.background='#E8B86D'; this.style.color='#2D1B22';">Make a Wish 🎂✨</button>
 
     <div class="coupon-box fade-in-delay-2">
       <h3>Your Official Birthday Coupon</h3>
@@ -26,17 +26,19 @@
     </div>
   </div>
 
-  <!-- Custom Pop-up -->
+  <!-- iOS Style Notification -->
   <div id="custom-alert" class="modal">
     <div class="modal-content">
       <div class="notification-header">
-        <span class="app-icon">👑</span>
-        <span class="app-name">A.A.M Cash King1</span>
-        <span class="time">now</span>
+        <div class="app-icon">👑</div>
+        <div class="app-name">A.A.M Cash King1</div>
+        <div class="time">now</div>
       </div>
-      <h3>Coupon Accepted! ♾️</h3>
-      <p>Lifetime validity activated. You are so loved, my Cash Queen1. ❤️</p>
-      <button class="btn btn-pink" onclick="document.getElementById('custom-alert').style.display='none'">Yay! 🥰</button>
+      <div class="notification-body">
+        <h3>Coupon Accepted! ♾️</h3>
+        <p>Lifetime validity activated. You are my Jelly, forever. ❤️</p>
+        <button class="btn btn-pink" onclick="document.getElementById('custom-alert').style.display='none'">Yay! 🥰</button>
+      </div>
     </div>
   </div>
   
